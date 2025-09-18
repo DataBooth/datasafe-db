@@ -22,9 +22,11 @@ classifiers = [
 keywords = ["duckdb", "encryption", "gdpr", "data-privacy", "security", "database"]
 license = {text = "MIT"}
 dependencies = [
+    "click>=8.2.1",
     "duckdb>=1.4.0",
     "loguru>=0.7.3",
     "python-dotenv>=1.1.1",
+    "sqlglot>=27.15.3",
 ]
 
 [project.urls]

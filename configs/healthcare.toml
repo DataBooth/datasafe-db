@@ -1,0 +1,38 @@
+# Healthcare Dataset Configuration for DataSafe DB
+# This demonstrates medical data masking with HIPAA-like considerations
+# Using the Heart Disease UCI dataset which contains sensitive medical information
+
+[dataset]
+name = "healthcare"
+url = "https://raw.githubusercontent.com/kylelix7/heart-disease-prediction/master/heart.csv"
+columns = ["age", "sex", "cp", "trestbps", "chol", "fbs", "restecg", "thalach", "exang", "oldpeak", "slope", "ca", "thal", "target"]
+reader = "read_csv"
+description = "Heart disease prediction dataset with medical PII concerns"
+
+[database]
+path = "healthcare_secure.duckdb"
+encryption_key_env = "DUCKDB_KEY"
+use_https = true
+
+[processing]
+logger = "loguru"
+sql_dir = "sql/healthcare"
+user_id_column = "patient_id"
+masking_rules_file = "create_masking_rules.sql"
+default_rules_file = "insert_default_rules.sql"
+extract_sql_file = "extract.sql"
+transform_sql_file = "transform.sql"
+load_sql_file = "load.sql"
+
+[transformation]
+# Medical data requires more sophisticated masking
+# Age bands rather than exact ages
+age_band_size = 10
+# Cholesterol and blood pressure ranges
+bp_round_to = 10
+chol_round_to = 25
+# Add synthetic patient IDs
+add_patient_id = true
+# HIPAA-style de-identification
+remove_outliers = true
+min_group_size = 5

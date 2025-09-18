@@ -54,6 +54,18 @@ wheels = [
 ]
 
 [[package]]
+name = "click"
+version = "8.2.1"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "colorama", marker = "sys_platform == 'win32'" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/60/6c/8ca2efa64cf75a977a0d7fac081354553ebe483345c734fb6b6515d96bbc/click-8.2.1.tar.gz", hash = "sha256:27c491cc05d968d271d5a1db13e3b5a184636d9d930f148c50b038f0d0646202", size = 286342, upload-time = "2025-05-20T23:19:49.832Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/85/32/10bb5764d90a8eee674e9dc6f4db6a0ab47c8c4d0d83c27f7c39ac415a4d/click-8.2.1-py3-none-any.whl", hash = "sha256:61a3265b914e850b85317d0b3109c7f8cd35a670f963866005d6ef1d5175a12b", size = 102215, upload-time = "2025-05-20T23:19:47.796Z" },
+]
+
+[[package]]
 name = "colorama"
 version = "0.4.6"
 source = { registry = "https://pypi.org/simple" }
@@ -131,9 +143,11 @@ name = "datasafe-db"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
+    { name = "click" },
     { name = "duckdb" },
     { name = "loguru" },
     { name = "python-dotenv" },
+    { name = "sqlglot" },
 ]
 
 [package.optional-dependencies]
@@ -152,10 +166,12 @@ dev = [
 
 [package.metadata]
 requires-dist = [
+    { name = "click", specifier = ">=8.2.1" },
     { name = "duckdb", specifier = ">=1.4.0" },
     { name = "logfire", marker = "extra == 'dev'", specifier = ">=4.7.0" },
     { name = "loguru", specifier = ">=0.7.3" },
     { name = "python-dotenv", specifier = ">=1.1.1" },
+    { name = "sqlglot", specifier = ">=27.15.3" },
 ]
 provides-extras = ["dev"]
 
@@ -582,6 +598,15 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/46/09/dca8df3d48e8b3f4202bf20b1658898e74b6442ac835bfe2c1816d926697/ruff-0.13.0-py3-none-win32.whl", hash = "sha256:4e473e8f0e6a04e4113f2e1de12a5039579892329ecc49958424e5568ef4f768", size = 12141613, upload-time = "2025-09-10T16:25:28.664Z" },
     { url = "https://files.pythonhosted.org/packages/61/21/0647eb71ed99b888ad50e44d8ec65d7148babc0e242d531a499a0bbcda5f/ruff-0.13.0-py3-none-win_amd64.whl", hash = "sha256:48e5c25c7a3713eea9ce755995767f4dcd1b0b9599b638b12946e892123d1efb", size = 13258250, upload-time = "2025-09-10T16:25:31.773Z" },
     { url = "https://files.pythonhosted.org/packages/e1/a3/03216a6a86c706df54422612981fb0f9041dbb452c3401501d4a22b942c9/ruff-0.13.0-py3-none-win_arm64.whl", hash = "sha256:ab80525317b1e1d38614addec8ac954f1b3e662de9d59114ecbf771d00cf613e", size = 12312357, upload-time = "2025-09-10T16:25:35.595Z" },
+]
+
+[[package]]
+name = "sqlglot"
+version = "27.15.3"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/85/90/ad2d0d63d289b010e482cdf05521a11e12a5c065d39610a9dfe1971d5b7a/sqlglot-27.15.3.tar.gz", hash = "sha256:8235cf2e5f5906c9b776c732ac57d7d97550644278888a508b0d01bfc7bf7a8b", size = 5469854, upload-time = "2025-09-17T17:05:44.134Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/d7/ab/ea0e951c35319f124ab17bee40a5066953f1d2e1e37d7fecfe484b69bccc/sqlglot-27.15.3-py3-none-any.whl", hash = "sha256:579f1f41ee835a42fb4a5236807c36e3650dbaea226f6c39a344c77b9e85bc75", size = 517793, upload-time = "2025-09-17T17:05:41.369Z" },
 ]
 
 [[package]]

@@ -6,6 +6,8 @@ from .processor import (
     ConfigurationError,
     DatabaseError,
 )
+from .config import DataSafeConfig, load_config
+from .security import SecurityError, SQLSecurityValidator, create_security_validator
 
 __version__ = "0.1.0"
 __all__ = [
@@ -13,6 +15,11 @@ __all__ = [
     "DataSafeDBProcessorError", 
     "ConfigurationError",
     "DatabaseError",
+    "DataSafeConfig",
+    "load_config",
+    "SecurityError",
+    "SQLSecurityValidator",
+    "create_security_validator",
 ]
 
 def main() -> None:

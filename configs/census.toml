@@ -1,0 +1,40 @@
+# Census Dataset Configuration for DataSafe DB
+# This demonstrates demographic data masking with quasi-identifier concerns
+# Using the Adult/Census Income dataset which contains demographic PII
+
+[dataset]
+name = "census"
+url = "https://raw.githubusercontent.com/jbrownlee/Datasets/master/adult-all.csv"
+columns = ["age", "workclass", "fnlwgt", "education", "education-num", "marital-status", "occupation", "relationship", "race", "sex", "capital-gain", "capital-loss", "hours-per-week", "native-country", "income"]
+reader = "read_csv"
+description = "Adult Census dataset with demographic quasi-identifiers"
+
+[database]
+path = "census_secure.duckdb"
+encryption_key_env = "DUCKDB_KEY"
+use_https = true
+
+[processing]
+logger = "loguru"
+sql_dir = "sql/census"
+user_id_column = "person_id"
+masking_rules_file = "create_masking_rules.sql"
+default_rules_file = "insert_default_rules.sql"
+extract_sql_file = "extract.sql"
+transform_sql_file = "transform.sql"
+load_sql_file = "load.sql"
+
+[transformation]
+# Demographic data requires k-anonymity considerations
+# Age generalisation
+age_band_size = 5
+# Income generalisation
+income_bands = true
+# Geographic generalisation
+country_grouping = true
+# Quasi-identifier protection
+k_anonymity_k = 5
+# Suppress rare combinations
+min_group_size = 10
+# Add synthetic record IDs
+add_person_id = true

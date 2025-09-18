@@ -1,0 +1,32 @@
+# Titanic Dataset Configuration for DataSafe DB
+# This demonstrates basic data masking for historical passenger data
+
+[dataset]
+name = "titanic"
+url = "https://raw.githubusercontent.com/datasciencedojo/datasets/master/titanic.csv"
+columns = ["PassengerId", "Name", "Age", "Sex", "Survived", "Pclass", "Fare"]
+reader = "read_csv"
+description = "Historic Titanic passenger data with basic PII (names, ages)"
+
+[database]
+path = "titanic_secure.duckdb"
+# encryption_key_env = "DUCKDB_KEY"  # Optional: uncomment to enable encryption
+use_https = true
+
+[processing]
+logger = "loguru"
+sql_dir = "sql/titanic"
+masking_rules_file = "create_masking_rules.sql"
+default_rules_file = "insert_default_rules.sql"
+extract_sql_file = "extract.sql"
+transform_sql_file = "transform.sql"
+load_sql_file = "load.sql"
+
+[transformation]
+# Age filtering and rounding
+min_age = 21
+age_round_to = 5
+# Name masking - show only first character
+name_mask_type = "initial"
+# Include passenger class for analysis
+include_class = true
